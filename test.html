@@ -1,0 +1,81 @@
+
+<button onclick="getLocation()">
+  Detect My Location
+</button>
+
+<p id="location"></p>
+
+<script>
+async function getLocation() {
+
+  if (!navigator.geolocation) {
+    alert("Geolocation is not supported");
+    return;
+  }
+
+  navigator.geolocation.getCurrentPosition(
+    async (position) => {
+
+      const lat = position.coords.latitude;
+      const lon = position.coords.longitude;
+
+      document.getElementById("location").innerHTML =
+        "Latitude: " + lat +
+        "<br>Longitude: " + lon +
+        "<br>Getting address...";
+
+      // THIS CALLS THE ADDRESS FUNCTION
+      const address = await getFullAddress(lat, lon);
+
+      document.getElementById("location").innerHTML +=
+        "<br><br>Building: " + address.building +
+        "<br>House Number: " + address.houseNumber +
+        "<br>Street: " + address.road +
+        "<br>Area: " + address.suburb +
+        "<br>City: " + address.city +
+        "<br>District: " + address.district +
+        "<br>State: " + address.state +
+        "<br>Pincode: " + address.pincode +
+        "<br>Country: " + address.country +
+        "<br><br>Full Address: " + address.fullAddress;
+
+    },
+    (error) => {
+      alert("Please allow location permission");
+    },
+    { enableHighAccuracy: true }
+  );
+}
+
+
+async function getFullAddress(latitude, longitude) {
+
+  const url =
+    `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${latitude}&lon=${longitude}&addressdetails=1&zoom=18`;
+
+  const response = await fetch(url);
+
+  const data = await response.json();
+
+  const address = data.address || {};
+
+  const fullAddress = {
+    building: address.building || address.amenity || "",
+    houseNumber: address.house_number || "",
+    apartment: address.apartment || "",
+    road: address.road || "",
+    neighbourhood: address.neighbourhood || "",
+    suburb: address.suburb || "",
+    city: address.city || address.town || address.village || "",
+    district: address.state_district || "",
+    state: address.state || "",
+    pincode: address.postcode || "",
+    country: address.country || "",
+    fullAddress: data.display_name || ""
+  };
+
+  console.log("CUSTOMER FULL ADDRESS", fullAddress);
+
+  return fullAddress;
+}
+</script>

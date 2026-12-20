@@ -1,0 +1,944 @@
+
+/* =================================
+   GLOBAL STYLES
+================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+    --primary: #147d70;
+    --primary-dark: #105f56;
+    --secondary: #e8f5f1;
+    --accent: #e9a66b;
+    --dark: #203532;
+    --text: #64736f;
+    --background: #f7faf8;
+    --white: #ffffff;
+    --border: #e6eeeb;
+    --shadow: 0 12px 35px rgba(31, 74, 65, 0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--background);
+    color: var(--dark);
+    line-height: 1.7;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+section {
+    scroll-margin-top: 90px;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+
+/* =================================
+   HEADER
+================================= */
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 8%;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.header nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.header nav a {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    transition: 0.3s;
+}
+
+.header nav a:hover {
+    color: var(--primary);
+}
+
+
+/* =================================
+   BUTTONS
+================================= */
+
+.primary-btn {
+    display: inline-block;
+    background: var(--primary);
+    color: var(--white);
+    padding: 14px 30px;
+    border-radius: 8px;
+    font-weight: 700;
+    margin-top: 25px;
+    transition: 0.3s;
+}
+
+.primary-btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+}
+
+
+/* =================================
+   HERO SECTION
+================================= */
+
+.hero {
+    min-height: 580px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 60px;
+    padding: 75px 9%;
+    background: linear-gradient(120deg, #eaf6f1, #f9fbf8);
+}
+
+.hero-content {
+    max-width: 580px;
+}
+
+.tag {
+    display: inline-block;
+    color: var(--primary);
+    background: #d9eee7;
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.hero-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 5vw, 60px);
+    line-height: 1.2;
+    margin: 22px 0;
+    color: var(--dark);
+}
+
+.hero-content p {
+    color: var(--text);
+    font-size: 17px;
+    max-width: 500px;
+}
+
+
+.hero-image-section {
+    width: 100%;
+    height: 440px;
+    overflow: hidden;
+    border-radius: 22px;
+    background: #eaf5f1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-shadow: var(--shadow);
+}
+
+.hero-image-section img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+}
+
+/* =================================
+   COMMON SECTION
+================================= */
+
+.section {
+    padding: 90px 9%;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 55px;
+}
+
+.section-heading span {
+    font-size: 12px;
+    color: var(--primary);
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 4vw, 43px);
+    margin: 12px 0;
+    color: var(--dark);
+}
+
+.section-heading p {
+    color: var(--text);
+}
+
+
+/* =================================
+   PATIENT STORY
+================================= */
+
+
+.story-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 45px;
+    align-items: center;
+}
+
+.story-image-section {
+    width: 100%;
+    text-align: center;
+}
+
+.image-placeholder {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    height: auto;
+    overflow: hidden;
+    border-radius: 18px;
+    background: #eaf5f1;
+}
+
+.image-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+
+
+.story-image-section p {
+    margin-top: 14px;
+    color: var(--text);
+    font-size: 13px;
+}
+
+
+/* =================================
+   PATIENT DETAILS
+================================= */
+
+.details-section {
+    padding: 75px 9%;
+    background: #eaf5f1;
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.detail-card {
+    background: var(--white);
+    padding: 30px 20px;
+    text-align: center;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(31, 74, 65, 0.05);
+    transition: 0.3s;
+}
+
+.detail-card:hover {
+    transform: translateY(-6px);
+}
+
+.detail-card h3 {
+    color: var(--primary);
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.detail-card p {
+    font-weight: 700;
+    color: var(--dark);
+}
+
+
+/* =================================
+   MEDICAL JOURNEY
+================================= */
+
+.medical-section {
+    background: var(--background);
+}
+
+.medical-content {
+    max-width: 900px;
+    margin: auto;
+}
+
+.medical-text {
+    background: var(--white);
+    padding: 45px;
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+}
+
+.medical-text h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: var(--primary);
+    margin: 20px 0 10px;
+}
+
+.medical-text h3:first-child {
+    margin-top: 0;
+}
+
+.medical-text p {
+    color: var(--text);
+    margin-bottom: 20px;
+}
+
+
+/* =================================
+   IMAGE GALLERY
+================================= */
+
+.gallery-section {
+    margin-top: 75px;
+}
+
+.gallery-section > h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 29px;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.image-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.gallery-item {
+    background: var(--white);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: 0.3s;
+}
+
+.gallery-item:hover {
+    transform: translateY(-5px);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+}
+
+.gallery-item p {
+    padding: 16px;
+    font-weight: 600;
+    color: var(--dark);
+    text-align: center;
+}
+
+
+/* =================================
+   EXPENSE TABLE
+================================= */
+
+.expense-section {
+    max-width: 850px;
+    margin: 75px auto 0;
+    background: var(--white);
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+}
+
+.expense-section h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    margin-bottom: 25px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 17px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    background: var(--secondary);
+    color: var(--primary-dark);
+}
+
+.total-row {
+    font-weight: 700;
+    color: var(--primary);
+}
+
+
+/* =================================
+   DONATION SECTION
+================================= */
+
+.donation-section {
+    background: linear-gradient(180deg, #eaf6f1, #f7faf8);
+}
+
+.fundraising-card {
+    max-width: 700px;
+    margin: auto;
+    padding: 40px;
+    background: var(--white);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+.fundraising-card h3 {
+    color: var(--text);
+    margin-bottom: 15px;
+}
+
+.fundraising-card h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 43px;
+    color: var(--primary);
+}
+
+.fundraising-card > p {
+    color: var(--text);
+    margin-top: 5px;
+}
+
+
+/* =================================
+   PROGRESS BAR
+================================= */
+
+.progress-container {
+    width: 100%;
+    height: 15px;
+    background: #e8eeeb;
+    border-radius: 30px;
+    margin: 28px 0 15px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    width: 25%;
+    height: 100%;
+    background: linear-gradient(90deg, #147d70, #45b59c);
+    border-radius: 30px;
+    transition: width 0.5s ease;
+}
+
+.progress-details {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--text);
+}
+
+
+/* =================================
+   PAYMENT QR SECTION
+================================= */
+
+.payment-section {
+    max-width: 700px;
+    margin: 55px auto;
+    text-align: center;
+    padding: 40px;
+    background: var(--white);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+}
+
+.payment-section h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 29px;
+    margin-bottom: 12px;
+}
+
+.payment-section > p {
+    color: var(--text);
+}
+
+.qr-image-section {
+    width: 245px;
+    height: 245px;
+    padding: 15px;
+    margin: 25px auto;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+}
+
+.qr-image-section img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.qr-caption {
+    font-size: 13px;
+    color: var(--primary) !important;
+    font-weight: 600;
+}
+
+
+/* =================================
+   BANK DETAILS
+================================= */
+
+.bank-section {
+    max-width: 700px;
+    margin: auto;
+    padding: 40px;
+    background: var(--white);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+}
+
+.bank-section h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    margin-bottom: 25px;
+}
+
+.bank-details {
+    background: var(--secondary);
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.bank-details p {
+    padding: 10px 0;
+    border-bottom: 1px solid #d6e7e0;
+    color: var(--text);
+    overflow-wrap: anywhere;
+}
+
+.bank-details p:last-child {
+    border-bottom: none;
+}
+
+
+/* =================================
+   THANK YOU
+================================= */
+
+.thank-you-section {
+    max-width: 750px;
+    margin: 60px auto 0;
+    text-align: center;
+    padding: 50px 25px;
+}
+
+.thank-you-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+.thank-you-section p {
+    color: var(--text);
+}
+
+
+/* =================================
+   FOOTER
+================================= */
+
+.footer {
+    background: #183d37;
+    color: var(--white);
+    padding: 45px 20px;
+    text-align: center;
+}
+
+.footer h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.footer p {
+    color: #c6d9d3;
+    font-size: 14px;
+    margin: 5px 0;
+}
+
+
+/* =================================
+   TABLET RESPONSIVE
+================================= */
+
+@media (max-width: 992px) {
+
+    .header {
+        padding: 16px 5%;
+    }
+
+    .header nav {
+        gap: 16px;
+    }
+
+    .hero {
+        padding: 60px 6%;
+        gap: 30px;
+    }
+
+    .section {
+        padding: 70px 6%;
+    }
+
+    .details-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .story-layout {
+        gap: 30px;
+    }
+
+}
+
+
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
+
+@media (max-width: 768px) {
+
+    .header {
+        flex-direction: column;
+        gap: 14px;
+        padding: 16px 4%;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .header nav {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px 20px;
+    }
+
+    .header nav a {
+        font-size: 12px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 45px 6%;
+        gap: 30px;
+    }
+
+    .hero-content {
+        text-align: center;
+        margin: auto;
+    }
+
+    .hero-content h1 {
+        font-size: 38px;
+    }
+
+    .hero-content p {
+        font-size: 15px;
+    }
+
+    .hero-image-section {
+        height: 320px;
+    }
+
+    .section {
+        padding: 55px 6%;
+    }
+
+    .section-heading {
+        margin-bottom: 35px;
+    }
+
+    .story-layout {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .story-text {
+        padding: 25px;
+    }
+
+    .image-placeholder {
+        height: 320px;
+    }
+
+    .details-section {
+        padding: 55px 6%;
+    }
+
+    .details-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .detail-card {
+        padding: 22px 12px;
+    }
+
+    .medical-text {
+        padding: 25px;
+    }
+
+    .medical-text h3 {
+        font-size: 21px;
+    }
+
+    .image-gallery {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .gallery-item img {
+        height: 250px;
+    }
+
+    .expense-section {
+        padding: 20px;
+        overflow-x: auto;
+    }
+
+    th, td {
+        padding: 12px 9px;
+        font-size: 13px;
+    }
+
+    .fundraising-card,
+    .payment-section,
+    .bank-section {
+        padding: 25px 18px;
+    }
+
+    .fundraising-card h1 {
+        font-size: 35px;
+    }
+
+    .qr-image-section {
+        width: 220px;
+        height: 220px;
+    }
+
+    .progress-details {
+        font-size: 11px;
+    }
+
+    .thank-you-section h2 {
+        font-size: 27px;
+    }
+
+}
+
+
+/* =================================
+   SMALL MOBILE
+================================= */
+
+@media (max-width: 380px) {
+
+    .hero-content h1 {
+        font-size: 32px;
+    }
+
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .header nav {
+        gap: 9px 13px;
+    }
+
+    .header nav a {
+        font-size: 11px;
+    }
+
+}
+
+/* DOCTOR SECTION */
+
+.doctor-section {
+    padding: 65px 9%;
+    background: #eaf5f1;
+}
+
+.doctor-card {
+    max-width: 750px;
+    margin: auto;
+    padding: 30px;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+}
+
+.doctor-icon {
+    width: 85px;
+    height: 85px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: var(--secondary);
+    border-radius: 50%;
+    font-size: 40px;
+}
+
+.doctor-info h3 {
+    color: var(--primary);
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.doctor-info p {
+    color: var(--text);
+    margin: 5px 0;
+}
+
+
+/* MEDICAL REPORTS */
+
+.reports-section {
+    padding: 75px 9%;
+}
+
+
+.reports-grid {
+    max-width: 850px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+}
+
+.report-card {
+    min-height: 220px;
+    background: #ffffff;
+    padding: 35px 20px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s ease;
+}
+
+.report-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--primary);
+}
+
+.report-icon {
+    font-size: 48px;
+    margin-bottom: 18px;
+}
+
+.report-card h3 {
+    color: var(--dark);
+    margin-bottom: 12px;
+    font-size: 20px;
+}
+
+.report-card p {
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+@media (max-width: 600px) {
+    .reports-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+}
+
+@media (max-width: 768px) {
+    .doctor-section,
+    .reports-section {
+        padding: 50px 6%;
+    }
+
+    .doctor-card {
+        align-items: flex-start;
+        padding: 22px;
+        gap: 15px;
+    }
+
+    .doctor-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 30px;
+    }
+
+    .doctor-info h3 {
+        font-size: 18px;
+    }
+
+    .reports-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
