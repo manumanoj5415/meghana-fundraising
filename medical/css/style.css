@@ -941,4 +941,36 @@ th {
         grid-template-columns: 1fr;
     }
 }
+.qr-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+    max-width: 750px;
+    margin: 35px auto;
+}
 
+.qr-card {
+    background: white;
+    padding: 25px;
+    text-align: center;
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+}
+
+.qr-card img {
+    width: 100%;
+    max-width: 250px;
+    height: 250px;
+    object-fit: contain;
+    margin: 15px auto;
+}
+
+.qr-card h3 {
+    color: var(--primary);
+}
+
+@media (max-width: 600px) {
+    .qr-container {
+        grid-template-columns: 1fr;
+    }
+}
