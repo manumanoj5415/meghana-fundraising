@@ -6,7 +6,7 @@
 // Change these values whenever you receive donations.
 
 const fundraisingTarget = 3500000;
-const collectedAmount = 0;
+const collectedAmount = 100000;
 
 
 // ==================================

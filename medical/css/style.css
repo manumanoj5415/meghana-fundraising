@@ -974,3 +974,34 @@ th {
         grid-template-columns: 1fr;
     }
 }
+.pay-now-section {
+    text-align: center;
+    margin: 35px auto;
+    padding: 25px;
+}
+
+.pay-now-section h3 {
+    color: var(--dark);
+    margin-bottom: 10px;
+}
+
+.pay-now-section p {
+    color: var(--text);
+    margin-bottom: 20px;
+}
+
+.pay-now-btn {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    padding: 14px 45px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.pay-now-btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-3px);
+}
