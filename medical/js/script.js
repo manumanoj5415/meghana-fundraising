@@ -7,9 +7,7 @@
 
 const fundraisingTarget = 3500000;
 
-const collectedAmount = 30000;
-       
-
+const collectedAmount = 80000;
 
 
 
